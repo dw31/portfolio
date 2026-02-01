@@ -1,0 +1,111 @@
+<section class="about" id="about">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">About</span>
+            <h2 class="section-title">{{ .Site.Params.about.subtitle | default "Career Journey" }}</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="about-intro">
+            <p class="about-goal">
+                <span class="goal-label">Mission:</span>
+                {{ .Site.Params.about.goal }}
+            </p>
+        </div>
+        
+        <div class="experience-header">
+            <h3 class="experience-title">Professional Experience</h3>
+        </div>
+        
+        <div class="timeline">
+            {{ $experiences := .Site.Data.experience }}
+            {{ if $experiences }}
+            {{ range $index, $exp := $experiences }}
+            <div class="timeline-item {{ if eq (mod $index 2) 0 }}timeline-left{{ else }}timeline-right{{ end }}" data-aos="fade-up">
+                <div class="timeline-marker">
+                    <span class="marker-dot"></span>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">{{ $exp.date }}</span>
+                    <h4 class="timeline-company">{{ $exp.company }}</h4>
+                    <h5 class="timeline-role">{{ $exp.role }}</h5>
+                    <p class="timeline-description">{{ $exp.description | markdownify }}</p>
+                    {{ if $exp.technologies }}
+                    <div class="timeline-tech">
+                        {{ range $exp.technologies }}
+                        <span class="tech-tag">{{ . }}</span>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+            {{ else }}
+            <!-- Default experience items if no data file exists -->
+            <div class="timeline-item timeline-left" data-aos="fade-up">
+                <div class="timeline-marker">
+                    <span class="marker-dot"></span>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2022 - Present</span>
+                    <h4 class="timeline-company">Tech Company</h4>
+                    <h5 class="timeline-role">Senior Software Engineer</h5>
+                    <p class="timeline-description">Leading development of cloud-native applications and microservices architecture. Mentoring junior developers and driving technical excellence across the organization.</p>
+                    <div class="timeline-tech">
+                        <span class="tech-tag">AWS</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Go</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item timeline-right" data-aos="fade-up">
+                <div class="timeline-marker">
+                    <span class="marker-dot"></span>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2019 - 2022</span>
+                    <h4 class="timeline-company">Another Company</h4>
+                    <h5 class="timeline-role">Software Engineer</h5>
+                    <p class="timeline-description">Built scalable data pipelines and implemented machine learning models for production systems. Collaborated with cross-functional teams to deliver impactful solutions.</p>
+                    <div class="timeline-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Apache Spark</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item timeline-left" data-aos="fade-up">
+                <div class="timeline-marker">
+                    <span class="marker-dot"></span>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2017 - 2019</span>
+                    <h4 class="timeline-company">Startup Inc.</h4>
+                    <h5 class="timeline-role">Full Stack Developer</h5>
+                    <p class="timeline-description">Developed web applications from concept to deployment. Worked in an agile environment with rapid iteration cycles and direct customer feedback.</p>
+                    <div class="timeline-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item timeline-right" data-aos="fade-up">
+                <div class="timeline-marker">
+                    <span class="marker-dot"></span>
+                </div>
+                <div class="timeline-content">
+                    <span class="timeline-date">2013 - 2017</span>
+                    <h4 class="timeline-company">University</h4>
+                    <h5 class="timeline-role">B.S. Computer Science</h5>
+                    <p class="timeline-description">Graduated with honors. Focus areas included distributed systems, algorithms, and software engineering. Active in programming competitions and open source projects.</p>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>

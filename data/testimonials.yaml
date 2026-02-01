@@ -1,0 +1,44 @@
+# Testimonials Data
+# Add your testimonials here
+
+- name: "John Smith"
+  role: "CTO, TechCorp"
+  text: |
+    Exceptional developer with a keen eye for detail. Delivered our project ahead of schedule
+    and exceeded all expectations. The technical expertise and communication skills made
+    this collaboration a pleasure. Would highly recommend for any technical project.
+
+- name: "Sarah Chen"
+  role: "Product Manager, StartupXYZ"
+  text: |
+    A true professional who understands both the technical and business aspects of software
+    development. Communication was excellent throughout the entire project. They brought
+    creative solutions to complex problems and delivered exceptional results every time.
+
+- name: "Michael Torres"
+  role: "CEO, DigitalWorks"
+  text: |
+    Outstanding technical skills combined with great problem-solving abilities. Transformed
+    our legacy system into a modern, scalable platform. The migration was seamless and our
+    team was well-supported throughout the transition.
+
+- name: "Emily Rodriguez"
+  role: "Director of Engineering, InnovateTech"
+  text: |
+    Working with this team was a fantastic experience. They brought creative solutions to
+    complex problems and delivered exceptional results every time. Their expertise in cloud
+    architecture helped us scale our platform 10x.
+
+- name: "David Kim"
+  role: "Founder, DataDriven"
+  text: |
+    Highly skilled and incredibly reliable. The attention to detail and commitment to
+    quality is unmatched. They not only met our technical requirements but also provided
+    valuable insights that improved our overall product strategy.
+
+- name: "Lisa Wang"
+  role: "VP Engineering, CloudFirst"
+  text: |
+    An invaluable partner in our digital transformation journey. The technical leadership
+    and ability to mentor our team accelerated our development velocity significantly.
+    I would welcome the opportunity to work together again in the future.

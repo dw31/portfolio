@@ -1,0 +1,190 @@
+<section class="blog" id="blog">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="section-divider"></div>
+            <p class="section-description">A collection of projects showcasing my work and interests.</p>
+        </div>
+        
+        <div class="projects-grid">
+            {{ $projects := where .Site.RegularPages "Section" "projects" }}
+            {{ if $projects }}
+            {{ range first 6 $projects }}
+            <article class="project-card" data-aos="fade-up">
+                <div class="project-image">
+                    {{ if .Params.image }}
+                    <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}" loading="lazy">
+                    {{ else }}
+                    <div class="project-placeholder">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    {{ end }}
+                    <div class="project-overlay">
+                        <a href="{{ .Permalink }}" class="project-link" aria-label="View {{ .Title }}">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-date">{{ .Date.Format "January 2, 2006" }}</span>
+                    <h3 class="project-title">
+                        <a href="{{ .Permalink }}">{{ .Title }}</a>
+                    </h3>
+                    <p class="project-excerpt">{{ .Summary | truncate 120 }}</p>
+                    {{ if .Params.tags }}
+                    <div class="project-tags">
+                        {{ range first 3 .Params.tags }}
+                        <span class="project-tag">{{ . }}</span>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                </div>
+            </article>
+            {{ end }}
+            {{ else }}
+            <!-- Default project cards if no content exists -->
+            <article class="project-card" data-aos="fade-up">
+                <div class="project-image">
+                    <div class="project-placeholder placeholder-blue">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="project-link" aria-label="View Project">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-date">December 2024</span>
+                    <h3 class="project-title">
+                        <a href="#">Investment Portfolio Tracker</a>
+                    </h3>
+                    <p class="project-excerpt">A real-time portfolio tracking application with advanced analytics and visualization features.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Finance</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-image">
+                    <div class="project-placeholder placeholder-purple">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="project-link" aria-label="View Project">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-date">November 2024</span>
+                    <h3 class="project-title">
+                        <a href="#">Cloud Infrastructure Automation</a>
+                    </h3>
+                    <p class="project-excerpt">Terraform modules and CI/CD pipelines for automated cloud infrastructure deployment.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Terraform</span>
+                        <span class="project-tag">AWS</span>
+                        <span class="project-tag">DevOps</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-image">
+                    <div class="project-placeholder placeholder-green">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="project-link" aria-label="View Project">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-date">October 2024</span>
+                    <h3 class="project-title">
+                        <a href="#">ML Pipeline Framework</a>
+                    </h3>
+                    <p class="project-excerpt">End-to-end machine learning pipeline with automated training, validation, and deployment.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">MLOps</span>
+                        <span class="project-tag">Docker</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="project-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="project-image">
+                    <div class="project-placeholder placeholder-orange">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="project-link" aria-label="View Project">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-date">September 2024</span>
+                    <h3 class="project-title">
+                        <a href="#">Real-time Analytics Dashboard</a>
+                    </h3>
+                    <p class="project-excerpt">Interactive dashboard for monitoring and analyzing streaming data in real-time.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Vue.js</span>
+                        <span class="project-tag">D3.js</span>
+                        <span class="project-tag">Kafka</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="project-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="project-image">
+                    <div class="project-placeholder placeholder-teal">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="#" class="project-link" aria-label="View Project">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-date">August 2024</span>
+                    <h3 class="project-title">
+                        <a href="#">API Gateway Solution</a>
+                    </h3>
+                    <p class="project-excerpt">Scalable API gateway with rate limiting, authentication, and request transformation.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Go</span>
+                        <span class="project-tag">Redis</span>
+                        <span class="project-tag">Kubernetes</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="project-card project-card-cta" data-aos="fade-up" data-aos-delay="500">
+                <div class="cta-content">
+                    <div class="cta-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3 class="cta-title">More Projects</h3>
+                    <p class="cta-text">Explore my open source work and contributions on GitHub.</p>
+                    {{ with .Site.Params.social.github }}
+                    <a href="{{ . }}" class="btn btn-outline-light" target="_blank" rel="noopener">
+                        <span>View GitHub</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    {{ end }}
+                </div>
+            </article>
+            {{ end }}
+        </div>
+    </div>
+</section>

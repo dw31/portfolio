@@ -1,0 +1,46 @@
+<section class="stats" id="stats">
+    <div class="stats-bg">
+        <div class="stats-pattern"></div>
+    </div>
+    
+    <div class="section-container">
+        <div class="stats-grid">
+            {{ if .Site.Params.stats.items }}
+            {{ range .Site.Params.stats.items }}
+            <div class="stat-item" data-aos="zoom-in">
+                <div class="stat-icon">
+                    <i class="fas fa-{{ .icon | default "star" }}"></i>
+                </div>
+                <div class="stat-number" data-count="{{ .number }}">0</div>
+                <div class="stat-label">{{ .label }}</div>
+            </div>
+            {{ end }}
+            {{ else }}
+            <!-- Default stats if not configured -->
+            <div class="stat-item" data-aos="zoom-in">
+                <div class="stat-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="stat-number" data-count="50">0</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-icon">
+                    <i class="fas fa-mug-hot"></i>
+                </div>
+                <div class="stat-number" data-count="999">0</div>
+                <div class="stat-label">Cups of Coffee</div>
+            </div>
+            
+            <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number" data-count="40">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>

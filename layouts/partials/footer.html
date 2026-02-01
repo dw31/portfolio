@@ -1,0 +1,53 @@
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="{{ .Site.BaseURL }}" class="footer-logo">
+                    {{ if .Site.Params.profileImage }}
+                    <img src="{{ .Site.Params.profileImage | relURL }}" alt="{{ .Site.Params.name }}" class="footer-logo-img">
+                    {{ else }}
+                    <span class="footer-logo-text">{{ substr .Site.Params.name 0 2 | upper }}</span>
+                    {{ end }}
+                </a>
+                <p class="footer-tagline">{{ .Site.Params.subtitle | default "Building the future." }}</p>
+            </div>
+            
+            <div class="footer-social">
+                {{ with .Site.Params.social.github }}
+                <a href="{{ . }}" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                {{ end }}
+                {{ with .Site.Params.social.linkedin }}
+                <a href="{{ . }}" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                {{ end }}
+                {{ with .Site.Params.social.twitter }}
+                <a href="{{ . }}" class="social-link" target="_blank" rel="noopener" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                {{ end }}
+                {{ with .Site.Params.social.email }}
+                <a href="{{ . }}" class="social-link" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                {{ end }}
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">
+                &copy; {{ now.Year }} {{ .Site.Params.name }}. All rights reserved.
+            </p>
+            <p class="footer-credit">
+                Built with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</footer>

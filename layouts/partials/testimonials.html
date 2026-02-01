@@ -1,0 +1,123 @@
+<section class="testimonials" id="testimonials">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">Testimonials</span>
+            <h2 class="section-title">What People Say</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="testimonials-carousel" id="testimonialsCarousel">
+            <div class="carousel-track" id="carouselTrack">
+                {{ $testimonials := .Site.Data.testimonials }}
+                {{ if $testimonials }}
+                {{ range $testimonials }}
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">{{ .text }}</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                {{ if .avatar }}
+                                <img src="{{ .avatar | relURL }}" alt="{{ .name }}">
+                                {{ else }}
+                                <span class="avatar-initials">{{ substr .name 0 1 }}</span>
+                                {{ end }}
+                            </div>
+                            <div class="author-info">
+                                <span class="author-name">{{ .name }}</span>
+                                <span class="author-role">{{ .role }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+                {{ else }}
+                <!-- Default testimonials if no data file exists -->
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">Exceptional developer with a keen eye for detail. Delivered our project ahead of schedule and exceeded all expectations. Would highly recommend for any technical project.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <span class="avatar-initials">J</span>
+                            </div>
+                            <div class="author-info">
+                                <span class="author-name">John Smith</span>
+                                <span class="author-role">CTO, TechCorp</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">A true professional who understands both the technical and business aspects of software development. Communication was excellent throughout the entire project.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <span class="avatar-initials">S</span>
+                            </div>
+                            <div class="author-info">
+                                <span class="author-name">Sarah Chen</span>
+                                <span class="author-role">Product Manager, StartupXYZ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">Outstanding technical skills combined with great problem-solving abilities. Transformed our legacy system into a modern, scalable platform.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <span class="avatar-initials">M</span>
+                            </div>
+                            <div class="author-info">
+                                <span class="author-name">Michael Torres</span>
+                                <span class="author-role">CEO, DigitalWorks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">Working with this team was a fantastic experience. They brought creative solutions to complex problems and delivered exceptional results every time.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <span class="avatar-initials">E</span>
+                            </div>
+                            <div class="author-info">
+                                <span class="author-name">Emily Rodriguez</span>
+                                <span class="author-role">Director, InnovateTech</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous testimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-dots" id="carouselDots"></div>
+                <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next testimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>

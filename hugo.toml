@@ -1,0 +1,88 @@
+baseURL = "https://example.com/"
+languageCode = "en-us"
+title = "Portfolio | Your Name"
+theme = ""
+
+# Enable emoji support
+enableEmoji = true
+
+# Build settings
+[build]
+  writeStats = true
+
+[params]
+  # Personal Information
+  name = "Your Name"
+  title = "Senior Software Engineer"
+  subtitle = "Building the future, one line of code at a time"
+  description = "Full-stack developer passionate about creating elegant solutions to complex problems."
+  
+  # Profile image (place in static/images/)
+  profileImage = "images/profile.svg"
+  
+  # Resume PDF (place in static/files/)
+  resumePDF = "files/resume.pdf"
+  
+  # Hero section
+  [params.hero]
+    greeting = "Hello, I'm"
+    taglines = ["Software Engineer", "Cloud Architect", "Problem Solver"]
+  
+  # About section
+  [params.about]
+    title = "About Me"
+    subtitle = "Career in a Nutshell"
+    goal = "To leverage technology and business acumen to bridge the gap between strategic vision and technical execution. My career reflects a passion for innovation and a commitment to delivering impactful solutions."
+  
+  # Social links
+  [params.social]
+    github = "https://github.com/yourusername"
+    linkedin = "https://linkedin.com/in/yourusername"
+    twitter = "https://twitter.com/yourusername"
+    email = "mailto:your.email@example.com"
+  
+  # Stats section
+  [params.stats]
+    [[params.stats.items]]
+      number = 50
+      label = "Projects Completed"
+      icon = "rocket"
+    [[params.stats.items]]
+      number = 100
+      label = "Happy Clients"
+      icon = "users"
+    [[params.stats.items]]
+      number = 10
+      label = "Years Experience"
+      icon = "calendar"
+
+# Menu configuration
+[menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "Home"
+    url = "#home"
+    weight = 1
+  [[menu.main]]
+    identifier = "about"
+    name = "Experience"
+    url = "#about"
+    weight = 2
+  [[menu.main]]
+    identifier = "testimonials"
+    name = "Testimonials"
+    url = "#testimonials"
+    weight = 3
+  [[menu.main]]
+    identifier = "blog"
+    name = "Projects"
+    url = "#blog"
+    weight = 4
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "monokai"
+    lineNos = true

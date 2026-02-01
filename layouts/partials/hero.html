@@ -1,0 +1,103 @@
+<section class="hero" id="home">
+    <div class="hero-bg">
+        <div class="hero-gradient"></div>
+        <div class="hero-grid"></div>
+    </div>
+    
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-intro animate-fade-up">
+                <span class="hero-greeting">{{ .Site.Params.hero.greeting | default "Hello, I'm" }}</span>
+            </div>
+            
+            <h1 class="hero-name animate-fade-up delay-1">
+                {{ .Site.Params.name }}
+            </h1>
+            
+            <div class="hero-titles animate-fade-up delay-2">
+                {{ range $index, $tagline := .Site.Params.hero.taglines }}
+                <span class="hero-title">{{ $tagline }}</span>
+                {{ if ne (add $index 1) (len $.Site.Params.hero.taglines) }}
+                <span class="title-separator">|</span>
+                {{ end }}
+                {{ end }}
+            </div>
+            
+            <p class="hero-description animate-fade-up delay-3">
+                {{ .Site.Params.description }}
+            </p>
+            
+            <div class="hero-cta animate-fade-up delay-4">
+                <a href="#about" class="btn btn-primary">
+                    <span>About Me</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+                <a href="#blog" class="btn btn-outline">
+                    <span>View Projects</span>
+                    <i class="fas fa-folder-open"></i>
+                </a>
+                {{ if .Site.Params.resumePDF }}
+                <a href="{{ .Site.Params.resumePDF | relURL }}" class="btn btn-ghost" target="_blank">
+                    <span>Resume</span>
+                    <i class="fas fa-file-pdf"></i>
+                </a>
+                {{ end }}
+            </div>
+            
+            <div class="hero-social animate-fade-up delay-5">
+                {{ with .Site.Params.social.github }}
+                <a href="{{ . }}" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                {{ end }}
+                {{ with .Site.Params.social.linkedin }}
+                <a href="{{ . }}" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                {{ end }}
+                {{ with .Site.Params.social.twitter }}
+                <a href="{{ . }}" class="social-link" target="_blank" rel="noopener" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                {{ end }}
+                {{ with .Site.Params.social.email }}
+                <a href="{{ . }}" class="social-link" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                {{ end }}
+            </div>
+        </div>
+        
+        <div class="hero-visual animate-fade-left delay-2">
+            <div class="profile-wrapper">
+                <div class="profile-ring"></div>
+                <div class="profile-ring profile-ring-2"></div>
+                {{ if .Site.Params.profileImage }}
+                <img src="{{ .Site.Params.profileImage | relURL }}" alt="{{ .Site.Params.name }}" class="profile-image">
+                {{ else }}
+                <div class="profile-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+                {{ end }}
+            </div>
+            
+            <!-- Floating Elements -->
+            <div class="floating-elements">
+                <div class="floating-element floating-code">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="floating-element floating-cloud">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="floating-element floating-data">
+                    <i class="fas fa-database"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+        <span class="scroll-text">Scroll</span>
+        <div class="scroll-line"></div>
+    </a>
+</section>

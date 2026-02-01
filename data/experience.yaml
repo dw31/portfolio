@@ -1,0 +1,62 @@
+# Experience Data
+# Add your work experience entries here
+
+- date: "2022 - Present"
+  company: "Tech Company"
+  role: "Senior Software Engineer"
+  description: |
+    Leading development of cloud-native applications and microservices architecture.
+    Mentoring junior developers and driving technical excellence across the organization.
+    Spearheading migration to Kubernetes-based infrastructure.
+  technologies:
+    - AWS
+    - Kubernetes
+    - Python
+    - Go
+    - Terraform
+
+- date: "2019 - 2022"
+  company: "Innovation Labs"
+  role: "Software Engineer"
+  description: |
+    Built scalable data pipelines and implemented machine learning models for production systems.
+    Collaborated with cross-functional teams to deliver impactful solutions.
+    Reduced data processing time by 60% through optimized pipeline architecture.
+  technologies:
+    - Python
+    - Apache Spark
+    - PostgreSQL
+    - Docker
+
+- date: "2017 - 2019"
+  company: "Startup Inc."
+  role: "Full Stack Developer"
+  description: |
+    Developed web applications from concept to deployment.
+    Worked in an agile environment with rapid iteration cycles and direct customer feedback.
+    Launched 3 major product features that increased user engagement by 40%.
+  technologies:
+    - React
+    - Node.js
+    - MongoDB
+    - AWS
+
+- date: "2015 - 2019"
+  company: "University"
+  role: "M.S. Computer Science"
+  description: |
+    Graduate studies focusing on distributed systems, machine learning, and software engineering.
+    Research assistant in the Systems Lab working on container orchestration.
+    Published 2 papers on microservices architecture patterns.
+  technologies:
+    - Research
+    - Machine Learning
+    - Distributed Systems
+
+- date: "2011 - 2015"
+  company: "University"
+  role: "B.S. Computer Science"
+  description: |
+    Graduated with honors. Focus areas included algorithms, data structures, and software engineering.
+    Active in programming competitions and open source projects.
+    President of the Computer Science Club.
